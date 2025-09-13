@@ -1,0 +1,75 @@
+﻿@model BlogProject.ViewModels.BlogListVm
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_Layout";
+}
+
+<!--  Search. -->
+<div class="col-12">
+    <form method="get" class="tm-search-form tm-mb-40">
+        <div class="input-group">
+            <input id="searchInput" type="text" name="q" value="@Model.Query" class="form-control" placeholder="Search posts..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+</div>
+
+<!--  Liste + Pager alanı. -->
+<div class="col-12">
+    <div id="posts" class="row tm-row">
+        <partial name="_BlogList" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const input = document.getElementById('searchInput');
+            const posts = document.getElementById('posts');
+
+            let controller = null;
+            const debounce = (fn, delay) => {
+                let t;
+                return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+            };
+
+            const fetchResults = debounce(async (term, page = 1) => {
+                try {
+                    if (controller) controller.abort();
+                    controller = new AbortController();
+
+                    const params = new URLSearchParams();
+                    if (term) params.set('q', term);
+                    params.set('page', page);
+
+                    const res = await fetch(`/Blog/Search?${params.toString()}`, {
+                        signal: controller.signal,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (!res.ok) return;
+
+                    const html = await res.text();
+                    posts.innerHTML = html;
+                } catch (e) { /* Amaç: Ignore. */ }
+            }, 250);
+
+            //  Yazarken canlı arama; input boşalınca tüm postlar geri gelsin.
+            input.addEventListener('input', (e) => {
+                const term = e.target.value.trim();
+                fetchResults(term.length ? term : '', 1);
+            });
+
+            //  Pager linklerini AJAX'a çevir (delegation).
+            document.addEventListener('click', function (e) {
+                const a = e.target.closest('#posts .pagination a');
+                if (!a) return;
+                e.preventDefault();
+
+                const url = new URL(a.href, window.location.origin);
+                const page = parseInt(url.searchParams.get('page') || '1', 10);
+                const term = input.value.trim();
+                fetchResults(term.length ? term : '', page);
+            });
+        })();
+    </script>
+}

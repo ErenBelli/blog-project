@@ -1,0 +1,85 @@
+﻿@model BlogProject.ViewModels.BlogListVm
+
+@functions {
+    // SEO dostu slug üretimini ve doğrulamasını yönetiyorum.
+    private string Slugify(string? s)
+    {
+        if (string.IsNullOrWhiteSpace(s)) return "post";
+        s = s.ToLowerInvariant()
+             .Replace("ı", "i").Replace("İ", "i")
+             .Replace("ş", "s").Replace("Ş", "s")
+             .Replace("ğ", "g").Replace("Ğ", "g")
+             .Replace("ç", "c").Replace("Ç", "c")
+             .Replace("ö", "o").Replace("Ö", "o")
+             .Replace("ü", "u").Replace("Ü", "u");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"[^a-z0-9\s-]", "");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"\s+", "-");
+        s = System.Text.RegularExpressions.Regex.Replace(s, "-{2,}", "-").Trim('-');
+        return s.Length == 0 ? "post" : s;
+    }
+}
+
+@foreach (var item in Model.Items)
+{
+    var slug = item.Slug ?? Slugify(item.Title);
+
+    <article class="col-12 col-md-6 tm-post">
+        <hr class="tm-hr-primary" />
+
+        <a asp-action="Detail"
+           asp-route-id="@item.BlogId"
+           asp-route-slug="@slug"
+           class="effect-lily tm-post-link tm-pt-60">
+            <div class="tm-post-link-inner">
+                <img src="@(string.IsNullOrWhiteSpace(item.ImageUrl) ? "/images/noimage.jpg" : item.ImageUrl)"
+                     alt="image" class="img-fluid" />
+            </div>
+            <h2 class="tm-pt-30 tm-color-primary tm-post-title">@item.Title</h2>
+        </a>
+
+        <p class="tm-pt-30">
+            @((item.Content?.Length ?? 0) > 160 ? item.Content.Substring(0, 160) + "..." : item.Content)
+        </p>
+
+        <div class="d-flex justify-content-between align-items-center tm-pt-45">
+            <span class="tm-color-primary">@item.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy")</span>
+
+            <!--  Edit/Delete: sadece giriş yaptıysa. -->
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@item.BlogId" class="btn btn-sm btn-outline-primary">
+                        Edit
+                    </a>
+
+                    <form asp-action="Delete" asp-route-id="@item.BlogId" method="post" class="d-inline" onsubmit="return confirm('Delete this post?')">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </article>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="col-12 d-flex justify-content-center tm-pt-30">
+        <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" href="@Url.Action("Index", new { page = Model.Page - 1, q = Model.Query })">« Prev</a>
+            </li>
+
+            @for (int p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = p, q = Model.Query })">@p</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" href="@Url.Action("Index", new { page = Model.Page + 1, q = Model.Query })">Next »</a>
+            </li>
+        </ul>
+    </nav>
+}

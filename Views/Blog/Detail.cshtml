@@ -1,0 +1,23 @@
+﻿@model BlogProject.Models.Blog
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "_Layout";
+}
+
+<article class="col-12">
+    <header class="mb-4">
+        <h2 class="tm-color-primary tm-post-title">@Model.Title</h2>
+        <span class="text-muted">@Model.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+    </header>
+
+    <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/noimage.jpg" : Model.ImageUrl)"
+         class="img-fluid mb-4" alt="cover" />
+
+    <div class="tm-pt-30">
+        @Html.Raw((Model.Content ?? string.Empty).Replace("\n", "<br/>"))
+    </div>
+
+    <div class="tm-pt-45">
+        <a asp-action="Index" class="tm-color-primary">← Back</a>
+    </div>
+</article>

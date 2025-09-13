@@ -1,0 +1,52 @@
+﻿@model BlogProject.Models.Blog
+@{
+    ViewData["Title"] = "Edit Post";
+    Layout = "_Layout";
+}
+<div class="col-12 col-md-10">
+    <h2 class="tm-color-primary tm-post-title mb-4">Edit Post</h2>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="BlogId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label d-block">Current Image</label>
+            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/noimage.jpg" : Model.ImageUrl)"
+                 alt="current image" class="img-fluid mb-2" style="max-height:180px" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Replace with (upload)</label>
+            <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" />
+            <small class="text-muted">Boş bırakırsan mevcut görsel kalır.</small>
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label">Or set Image URL</label>
+            <input asp-for="ImageUrl" class="form-control" />
+            <small class="text-muted">Burayı doldurursan URL öncelikli olur (upload seçilmediyse).</small>
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content" rows="8" class="form-control"></textarea>
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Detail" asp-route-id="@Model.BlogId" asp-route-slug="@Model.Slug" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

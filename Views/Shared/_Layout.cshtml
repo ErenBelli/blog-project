@@ -1,0 +1,84 @@
+﻿@{
+    Layout = null;
+    var title = ViewData["Title"] as string ?? "Blog";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title - Blog</title>
+
+    
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/templatemo-xtra-blog.css" />
+    
+</head>
+<body>
+    <!--  SOL SABİT MENÜ. -->
+    <header class="tm-header" id="tm-header">
+        <div class="tm-header-wrapper">
+            <h1 class="tm-site-title">BlogProject</h1>
+            <p class="tm-site-description">Blog Uygulaması</p>
+
+            <nav class="tm-nav" id="tm-nav">
+                <ul>
+                    <li class="tm-nav-item">
+                        <a class="tm-nav-link" asp-controller="Blog" asp-action="Index">Home</a>
+                    </li>
+
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <li class="tm-nav-item">
+                            <a class="tm-nav-link" asp-controller="Blog" asp-action="Create">New Post</a>
+                        </li>
+                        <li class="tm-nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="tm-nav-link btn btn-link p-0" style="text-decoration:none;">
+                                    Logout (@User.Identity!.Name)
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="tm-nav-item">
+                            <a class="tm-nav-link" asp-controller="Account" asp-action="Login">Login</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--  ANA İÇERİK. -->
+    <div class="container-fluid">
+        <main class="tm-main">
+            <!--  TempData mesaj alanı. -->
+            @if (TempData["Msg"] is string msg && !string.IsNullOrWhiteSpace(msg))
+            {
+                <div class="alert alert-success m-3" role="alert">@msg</div>
+            }
+
+            <div class="row tm-row">
+                @RenderBody()
+            </div>
+
+            <footer class="row tm-row">
+                <div class="col-12">
+                    <hr class="tm-hr-primary" />
+                    <p class="text-center small mb-0">© @DateTime.Now.Year - BlogProject- Yusuf Eren Belli</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!--  JS. -->
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/templatemo-script.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Build outputs
+bin/
+obj/
+out/
+
+# User-specific and IDE settings
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+*.dbmdl
+*.bak
+*.log
+*.ldf
+*.ndf
+
+# Rider / VSCode
+.idea/
+.vscode/
+
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+*.lock.json
+
+# Coverage reports
+*.coverage
+*.coveragexml
+
+# Publish files
+publish/
