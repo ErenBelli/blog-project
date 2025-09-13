@@ -41,7 +41,17 @@ It was developed as part of my journey to become a **Junior Backend Developer**,
    ```
 
 ## 📸 Screenshots
-*(You can add screenshots of your project here to showcase the UI.)*
+### Login Page
+![Login Page](assets/screenshots/login.png)
+
+### Home Page
+![Home Page](assets/screenshots/home.png)
+
+### Detail Page
+![Detail Page](assets/screenshots/detail.png)
+
+### Edit Post Page
+![Edit Post Page](assets/screenshots/edit.png)
 
 ## ✨ Purpose
 This project was built to **demonstrate my backend development skills** and to serve as part of my GitHub portfolio while applying for **Junior Backend Developer positions**.  
@@ -90,7 +100,17 @@ Amaç: Junior Backend Developer pozisyonlarına hazırlanırken gerçekçi bir p
    ```
 
 ## 📸 Ekran Görüntüleri
-*(Proje çalışınca birkaç screenshot buraya ekleyebilirsin.)*
+### Giriş Sayfası
+![Giriş Sayfası](assets/screenshots/login.png)
+
+### Ana Sayfa
+![Ana Sayfa](assets/screenshots/home.png)
+
+### Detay Sayfası
+![Detay Sayfası](assets/screenshots/detail.png)
+
+### Yazı Düzenleme Sayfası
+![Yazı Düzenleme Sayfası](assets/screenshots/edit.png)
 
 ## ✨ Hedef
 Bu proje, backend geliştirme becerilerimi sergilemek için hazırlanmıştır.  
